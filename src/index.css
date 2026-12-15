@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --color-christmas-green: #0B2B20;
+  --color-christmas-green-deep: #061A13;
+  --color-christmas-green-light: #134232;
+  --color-christmas-red: #C62828;
+  --color-christmas-red-bright: #E53935;
+  --color-christmas-red-dark: #8E1B1B;
+  --color-christmas-gold: #FFD700;
+  --color-christmas-gold-soft: #FFE875;
+  --color-christmas-gold-deep: #C99700;
+  --color-christmas-cream: #FFF8E7;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0B2B20;
+    color: #FFF8E7;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.gold-text-glow {
+  text-shadow:
+    0 2px 18px rgba(255, 215, 0, 0.25),
+    0 4px 28px rgba(6, 26, 19, 0.85);
+}
+
+.metallic-gold-ribbon {
+  background: linear-gradient(
+    90deg,
+    #B8860B 0%,
+    #FFD700 28%,
+    #FFF3B0 50%,
+    #FFD700 72%,
+    #B8860B 100%
+  );
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  50% {
+    transform: translate3d(var(--flake-sway, 14px), 50vh, 0);
+  }
+  88% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-sway, 14px) * -0.4), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes lanternFloat {
+  0% {
+    transform: translate3d(0, 108vh, 0) rotate(-2.5deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--lantern-opacity, 0.7);
+  }
+  50% {
+    transform: translate3d(var(--lantern-sway, 16px), 45vh, 0) rotate(2.5deg);
+  }
+  88% {
+    opacity: var(--lantern-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(calc(var(--lantern-sway, 16px) * -0.4), -18vh, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bulbTwinkle {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes bokehDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translate3d(-10vw, -6vh, 0) rotate(24deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  18% {
+    transform: translate3d(48vw, 20vh, 0) rotate(24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(48vw, 20vh, 0) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+.animate-snowfall {
+  animation: snowfall var(--flake-duration, 14s) linear var(--flake-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-lantern-float {
+  animation: lanternFloat var(--lantern-duration, 21s) linear var(--lantern-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-bulb-twinkle {
+  animation: bulbTwinkle var(--bulb-duration, 2.2s) ease-in-out var(--bulb-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-bokeh-drift {
+  animation: bokehDrift var(--bokeh-duration, 10s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-shooting-star {
+  animation: shootingStar var(--star-cycle, 8s) ease-out var(--star-delay, 1.5s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-snowfall,
+  .animate-lantern-float,
+  .animate-bulb-twinkle,
+  .animate-bokeh-drift,
+  .animate-shooting-star {
+    animation: none !important;
+  }
+}
